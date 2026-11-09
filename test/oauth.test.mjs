@@ -33,7 +33,7 @@ function response() {
   };
 }
 
-test("PKCE exchange stores and advertises the same 90-day token lifetime", async () => {
+test("PKCE exchange stores and advertises the same one-year token lifetime", async () => {
   const verifier = "a-valid-pkce-verifier-for-the-test-only-1234567890";
   await oauth.saveAuthCode("test-code", {
     client_id: "test-client",
@@ -49,7 +49,7 @@ test("PKCE exchange stores and advertises the same 90-day token lifetime", async
   const res = response();
   await handler(req, res);
   assert.equal(res.statusCode, 200);
-  assert.equal(res.body.expires_in, 90 * 24 * 60 * 60);
+  assert.equal(res.body.expires_in, 365 * 24 * 60 * 60);
   assert.equal(res.body.token_type, "Bearer");
   const stored = writes.find(w => w.key === `oauth:token:${res.body.access_token}`);
   assert.equal(stored.options.ex, res.body.expires_in);

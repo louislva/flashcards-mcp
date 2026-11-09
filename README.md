@@ -20,7 +20,7 @@ https://flashcards.louisarge.com/api/mcp
 
 Add it as a remote MCP server in your client. Initialization and tool discovery work without signing in; invoking any tool requires Google sign-in. Missing or expired credentials return an OAuth `401` challenge on the tool call, not during discovery.
 
-MCP access tokens last 90 days from sign-in. After that, sign in again (refresh tokens are not currently supported). Tokens issued before this change keep their original expiry.
+MCP access tokens last one year (365 days) from sign-in. After that, sign in again (refresh tokens are not currently supported). Tokens issued before this change keep their original expiry.
 
 ### Video tutorials
 

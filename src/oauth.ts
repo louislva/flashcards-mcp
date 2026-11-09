@@ -75,7 +75,7 @@ export async function getAuthCode(code: string): Promise<AuthCode | null> {
 // --- Access Tokens ---
 
 // Shared by Redis storage and the OAuth response so clients and server agree.
-export const ACCESS_TOKEN_TTL_SECONDS = 60 * 60 * 24 * 90;
+export const ACCESS_TOKEN_TTL_SECONDS = 60 * 60 * 24 * 365;
 
 export async function saveAccessToken(token: string, userId: string): Promise<void> {
   await redis.set(`oauth:token:${token}`, JSON.stringify({ user_id: userId }), { ex: ACCESS_TOKEN_TTL_SECONDS });
