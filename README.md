@@ -18,7 +18,9 @@ The server URL is:
 https://flashcards.louisarge.com/api/mcp
 ```
 
-It works out of the box — just add it as a remote MCP server in your client and sign in with Google when prompted.
+Add it as a remote MCP server in your client. Initialization and tool discovery work without signing in; invoking any tool requires Google sign-in. Missing or expired credentials return an OAuth `401` challenge on the tool call, not during discovery.
+
+MCP access tokens last 90 days from sign-in. After that, sign in again (refresh tokens are not currently supported). Tokens issued before this change keep their original expiry.
 
 ### Video tutorials
 

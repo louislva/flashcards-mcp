@@ -7,11 +7,12 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 ```bash
 npm install
 npm run build    # tsc → dist/
+npm test         # build + Node test runner (in-memory auth/storage)
 ```
 
 Deployed as Vercel serverless functions. No local stdio mode.
 
-No test framework is configured.
+Tests use Node's built-in test runner. MCP HTTP regression tests exercise the real transport with in-memory auth/storage, without Google sign-in or a live database.
 
 ## Architecture
 
@@ -19,7 +20,7 @@ This is an **MCP (Model Context Protocol) flashcard server** deployed as Vercel 
 
 ### Entry point
 
-- **`api/mcp.ts`** — HTTP mode. Uses `KVStore` (Upstash Redis). Deployed as a Vercel serverless function with OAuth 2.1 Bearer token validation. Extracts user ID from the access token and scopes all data access to that user.
+- **`api/mcp.ts`** — HTTP mode. Uses `KVStore` (Upstash Redis). Deployed as a Vercel serverless function. Initialization, ping, initialized notifications, and tool listing are public and never access user storage. All tool calls and other requests require OAuth 2.1 Bearer token validation. Extracts user ID from the access token and scopes all data access to that user.
 
 ### Storage abstraction
 
